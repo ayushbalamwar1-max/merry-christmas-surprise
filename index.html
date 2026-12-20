@@ -233,9 +233,15 @@ footer {
 }
 
 @media (max-width: 600px) {
+    body::before,
+    .tree,
+    .snowman,
+    .snow {
+        display: none !important;
+    }
+
     body::before {
-        opacity: .25;
-        background-size: 130px 130px, 190px 190px;
+        display: none;
     }
 
     h1 {
@@ -392,7 +398,7 @@ footer {
 
 <body>
 
-<audio id="backgroundMusic" loop preload="auto" autoplay muted>
+<audio id="backgroundMusic" loop preload="none" autoplay muted>
     <source src="WhatsApp%20Audio%202026-12-20%20at%204.15.12%20PM.mpeg" type="audio/mpeg">
 </audio>
 
@@ -451,7 +457,7 @@ Made with ❤️ for my Best Friend
 <div id="reelModal" class="reel-modal" onclick="closeReel(event)">
     <div class="reel-frame">
         <button type="button" class="reel-close" onclick="closeReel(event)" aria-label="Close reel">✕</button>
-        <video id="giftReel" controls autoplay playsinline loop preload="metadata">
+        <video id="giftReel" controls autoplay playsinline loop preload="none">
             <source src="WhatsApp%20Video%202026-12-20%20at%209.02.43%20PM.mp4" type="video/mp4">
         </video>
         <div id="mediaStatus" class="media-status" role="status" aria-live="polite"></div>
@@ -486,7 +492,7 @@ function selectCharacter(character, emoji, button) {
 // Snowfall animation
 let isMobile = window.matchMedia("(max-width: 600px)").matches ||
     window.matchMedia("(pointer: coarse)").matches;
-let snowCount = isMobile ? 12 : 45;
+let snowCount = isMobile ? 0 : 45;
 
 for (let i = 0; i < snowCount; i++) {
 
