@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06132f">
+
+<title>Merry Christmas Best Friend</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    text-align: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background:
+        radial-gradient(circle at 50% 8%, rgba(255, 244, 180, 0.22), transparent 18%),
+        radial-gradient(circle at 15% 35%, rgba(57, 169, 255, 0.18), transparent 22%),
+        linear-gradient(145deg, #06132f 0%, #0b3561 48%, #8ebbd4 100%);
+    perspective: 1000px;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+        radial-gradient(circle, rgba(255,255,255,.9) 1px, transparent 2px),
+        radial-gradient(circle, rgba(255,215,120,.9) 1px, transparent 2px);
+    background-size: 95px 95px, 145px 145px;
+    background-position: 20px 30px, 70px 90px;
+    opacity: .45;
+    pointer-events: none;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 15px 90px;
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    font-size: clamp(38px, 9vw, 68px);
+    line-height: 1.08;
+    letter-spacing: 2px;
+    background: linear-gradient(180deg, #fffbd1 5%, #ffd85b 48%, #e99a21 70%, #fff5ae 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 5px 0 #8d4f20, 0 12px 25px rgba(0, 0, 0, .55);
+    transform: rotateX(4deg);
+}
+
+.container > p {
+    margin-top: 10px;
+    padding: 8px 15px;
+    border: 1px solid rgba(255, 255, 255, .25);
+    border-radius: 999px;
+    background: rgba(3, 20, 48, .28);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
+}
+
+.card {
+    width: min(550px, calc(100% - 20px));
+    max-width: 550px;
+    margin: 24px auto;
+    padding: 28px 22px;
+    background:
+        linear-gradient(145deg, rgba(255,255,255,.20), rgba(255,255,255,.08));
+    border: 1px solid rgba(255, 255, 255, .42);
+    border-radius: 32px;
+    box-shadow:
+        0 25px 50px rgba(0, 10, 35, .48),
+        inset 0 1px 0 rgba(255, 255, 255, .38);
+    backdrop-filter: blur(14px);
+    transform: rotateX(1deg) translateZ(20px);
+}
+
+.character {
+    width: 115px;
+    height: 115px;
+    margin: 0 auto 8px;
+    display: grid;
+    place-items: center;
+    font-size: 72px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 25%, #fff 0%, #cfeaff 25%, #79b1df 70%, #41648a 100%);
+    box-shadow:
+        0 15px 25px rgba(0, 0, 0, .32),
+        inset -8px -12px 18px rgba(25, 66, 112, .28),
+        inset 8px 8px 12px rgba(255, 255, 255, .75);
+    text-shadow: 0 6px 8px rgba(0, 0, 0, .24);
+}
+
+.character-options {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.character-options button {
+    min-width: 105px;
+    background: linear-gradient(145deg, #1f638e, #0b3557);
+    border: 1px solid rgba(255,255,255,.22);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, .22), inset 0 1px 0 rgba(255,255,255,.3);
+}
+
+.character-options button.active {
+    background: linear-gradient(145deg, #ff5d74, #c81537);
+    box-shadow: 0 8px 20px rgba(214, 30, 66, .38), inset 0 1px 0 rgba(255,255,255,.35);
+}
+
+input {
+    display: block;
+    width: 88%;
+    height: 52px;
+    margin: 12px auto;
+    padding: 14px 18px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, .98), rgba(220, 238, 250, .90));
+    color: #153b5e;
+    border: 2px solid rgba(255, 221, 145, .85);
+    border-radius: 16px;
+    box-shadow:
+        0 10px 22px rgba(0, 20, 60, .24),
+        inset 0 2px 6px rgba(255, 255, 255, .95),
+        inset 0 -3px 8px rgba(77, 137, 180, .10);
+    outline: none;
+    transition: .25s ease;
+}
+
+input::placeholder {
+    color: #6e88a1;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    opacity: 1;
+}
+
+input:hover {
+    transform: translateY(-2px);
+    border-color: #ffe39a;
+    box-shadow:
+        0 14px 26px rgba(0, 20, 60, .28),
+        0 0 14px rgba(255, 221, 145, .18);
+}
+
+input:focus {
+    transform: translateY(-2px);
+    border-color: #ffcf55;
+    box-shadow:
+        0 14px 28px rgba(0, 20, 60, .30),
+        0 0 0 5px rgba(255, 205, 85, .20),
+        inset 0 1px 4px rgba(255, 255, 255, .85);
+}
+
+button {
+    background: linear-gradient(145deg, #ff5068, #b80f32);
+    border: 1px solid rgba(255,255,255,.25);
+    box-shadow:
+        0 9px 18px rgba(95, 10, 30, .35),
+        inset 0 2px 2px rgba(255,255,255,.25);
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+
+button:hover {
+    background: linear-gradient(145deg, #ff7185, #d01942);
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 13px 22px rgba(95, 10, 30, .42);
+}
+
+#wish {
+    padding: 18px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(0, 25, 64, .72), rgba(19, 78, 109, .58));
+    border: 1px solid rgba(255, 221, 143, .34);
+    box-shadow: inset 0 1px 12px rgba(255,255,255,.08), 0 12px 24px rgba(0,0,0,.2);
+}
+
+.tree {
+    position: fixed;
+    bottom: 10px;
+    left: 20px;
+    font-size: 100px;
+    animation: swing 3s infinite;
+    z-index: 1;
+    filter: drop-shadow(0 14px 10px rgba(0, 0, 0, .35));
+}
+
+.snowman {
+    position: fixed;
+    bottom: 10px;
+    right: 20px;
+    font-size: 90px;
+    animation: bounce 3s infinite;
+    z-index: 1;
+    filter: drop-shadow(0 14px 10px rgba(0, 0, 0, .35));
+}
+
+@keyframes swing {
+    50% { transform: rotate(5deg); }
+}
+
+/* Snow animation */
+.snow {
+    position: fixed;
+    top: -20px;
+    color: white;
+    animation: fall linear infinite;
+    pointer-events: none;
+    text-shadow: 0 0 8px white;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+footer {
+    margin-top: 40px;
+    color: #eaf6ff;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, .7);
+}
+
+@media (max-width: 600px) {
+    h1 {
+        margin-top: 8px;
+    }
+
+    .card {
+        margin-top: 18px;
+        border-radius: 24px;
+    }
+
+    .tree {
+        left: -12px;
+        font-size: 72px;
+    }
+
+    .snowman {
+        right: -8px;
+        font-size: 64px;
+    }
+
+    .character-options {
+        flex-wrap: wrap;
+    }
+
+    footer {
+        margin-bottom: 10px;
+    }
+}
+
+@keyframes reelOpen {
+    from { opacity: 0; transform: scale(.85) translateY(25px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.reel-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(2, 10, 30, .88);
+    backdrop-filter: blur(12px);                    
+}
+
+.reel-modal.open {
+    display: flex;
+}
+
+.reel-frame {
+    position: relative;
+    width: min(390px, 92vw);
+    height: min(720px, 82vh);
+    border-radius: 28px;
+    overflow: hidden;
+    background: #000;
+    border: 2px solid rgba(255, 224, 146, .75);
+    box-shadow: 0 25px 70px rgba(0, 0, 0, .55), 0 0 30px rgba(255, 197, 74, .18);
+    animation: reelOpen .35s ease-out;
+}
+
+.reel-frame video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.media-status {
+    display: none;
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 62px;
+    z-index: 3;
+    padding: 10px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, .82);
+    color: #fff;
+    font: 14px Arial, sans-serif;
+}
+
+.reel-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    width: 42px;
+    height: 42px;
+    margin: 0;
+    padding: 0;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, .72);
+    font-size: 22px;
+    line-height: 42px;
+}
+
+.name-box {
+    width: 92%;
+    margin: 18px auto;
+    padding: 16px 10px;
+    border-radius: 22px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, .18), rgba(255, 255, 255, .07));
+    border: 1px solid rgba(255, 225, 160, .48);
+    box-shadow:
+        0 14px 28px rgba(0, 20, 55, .28),
+        inset 0 1px 0 rgba(255, 255, 255, .32);
+    backdrop-filter: blur(10px);
+}
+
+.name-box-title {
+    margin-bottom: 4px;
+    color: #fff1bb;
+    font-size: 17px;
+    font-weight: bold;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, .45);
+}
+
+.name-box input {
+    width: 92%;
+    margin: 9px auto;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="backgroundMusic" loop preload="auto" autoplay muted>
+    <source src="WhatsApp%20Audio%202026-12-20%20at%204.15.12%20PM.mpeg" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+<h1>🎄 Merry Christmas 🎅</h1>
+
+<p>A Special Christmas Surprise For My Best Friend ❤️</p>
+
+<div class="card">
+
+<div class="character" id="character" aria-label="Selected character">🧑🏻</div>
+
+<div class="character-options" aria-label="Choose character">
+    <button type="button" class="active" onclick="selectCharacter('boy', '🧑🏻', this)">👦 Boy</button>
+    <button type="button" onclick="selectCharacter('girl', '👧🏻', this)">👧 Girl</button>
+</div>
+
+<h2>Best Friends Forever 💖</h2>
+
+<br>
+
+<div class="name-box">
+    <div class="name-box-title">💖 Add Your BSF Details 💖</div>
+
+    <input type="text" id="friend"
+    placeholder="🎁 Enter Best Friend Name">
+
+    <input type="text" id="sender"
+    placeholder="✍️ Enter Your Name">
+</div>
+
+<br>
+
+<button id="openGiftButton" type="button">
+🎁 Open Your Christmas Gift
+</button>
+
+<div id="wish"></div>
+
+<button onclick="shareWish()">
+💌 Share Christmas Wish
+</button>
+
+</div>
+
+</div>
+
+<div class="tree">🎄</div>
+<div class="snowman">☃️</div>
+
+<footer>
+Made with ❤️ for my Best Friend
+</footer>
+
+<div id="reelModal" class="reel-modal" onclick="closeReel(event)">
+    <div class="reel-frame">
+        <button type="button" class="reel-close" onclick="closeReel(event)" aria-label="Close reel">✕</button>
+        <video id="giftReel" controls autoplay playsinline loop preload="metadata">
+            <source src="WhatsApp%20Video%202026-12-20%20at%209.02.43%20PM.mp4" type="video/mp4">
+        </video>
+        <div id="mediaStatus" class="media-status" role="status" aria-live="polite"></div>
+    </div>
+</div>
+
+<script>
+
+let selectedCharacter = "boy";
+
+function showMediaStatus(message) {
+    const status = document.getElementById("mediaStatus");
+    if (!status) {
+        return;
+    }
+
+    status.textContent = message;
+    status.style.display = message ? "block" : "none";
+}
+
+function selectCharacter(character, emoji, button) {
+    selectedCharacter = character;
+    document.getElementById("character").innerText = emoji;
+
+    document.querySelectorAll(".character-options button").forEach(function(option) {
+        option.classList.remove("active");
+    });
+
+    button.classList.add("active");
+}
+
+// Snowfall animation
+let snowCount = window.matchMedia("(max-width: 600px)").matches ? 24 : 45;
+
+for (let i = 0; i < snowCount; i++) {
+
+    let snow = document.createElement("div");
+
+    snow.className = "snow";
+    snow.innerHTML = "❄";
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (10 + Math.random() * 20) + "px";
+    snow.style.animationDuration = (5 + Math.random() * 8) + "s";
+    snow.style.animationDelay = (-Math.random() * 10) + "s";
+
+    document.body.appendChild(snow);
+}
+
+function playBackgroundMusic() {
+    let music = document.getElementById("backgroundMusic");
+    music.muted = false;
+    music.volume = 0.6;
+    music.play().catch(function() {
+        // Browser may block playback until a user interaction occurs.
+    });
+}
+
+// Christmas wish function
+function showWish() {
+
+    let friendInput = document.getElementById("friend");
+    let senderInput = document.getElementById("sender");
+
+    let friend = friendInput && friendInput.value.trim()
+        ? friendInput.value.trim()
+        : "Bestie";
+
+    let sender = senderInput && senderInput.value.trim()
+        ? senderInput.value.trim()
+        : "Your bsf";
+
+    let wish = document.getElementById("wish");
+
+    wish.innerHTML = `
+    Dear ${escapeHTML(friend)} ❤️
+
+    <br><br>
+
+    🎄❤️ Merry Christmas, My Best Friend! 🥹✨
+
+    <br><br>
+
+    You are not just my best friend, you are a special part of my life. 🫂💗<br>
+    May your life be filled with happiness, love, success, and unlimited smiles. 🌟🎁
+
+    <br><br>
+
+    Thank you for always being there. 🥰<br>
+    No matter how far we are, our friendship will always remain special. 🤝❤️
+
+    <br><br>
+
+    Stay happy, keep smiling, and never change! 🧿💫
+
+    <br><br>
+
+    🎅🎄 Merry Christmas, Bestie! ❤️😘🫶
+
+    <br><br>
+
+    With bsf ❤️
+    <br>
+    ${escapeHTML(sender)}
+
+    `;
+
+    wish.style.display = "block";                                                                                                                                                           
+}
+
+// Prevent HTML injection
+function escapeHTML(text) {
+    return text.replace(/[&<>"']/g, function(c) {
+        return {
+            '&':'&amp;',
+            '<':'&lt;',
+            '>':'&gt;',
+            '"':'&quot;',
+            "'":'&#39;'
+        }[c];
+    });
+}
+
+// Share function
+function shareWish() {
+
+    if (!validateNames()) {
+        return;
+    }
+
+    let reel = document.getElementById("giftReel");
+    let reelModal = document.getElementById("reelModal");
+
+    if (reel) {
+        reel.pause();
+    }
+
+    if (reelModal) {
+        reelModal.classList.remove("open");
+    }
+
+    showWish();
+    playBackgroundMusic();
+
+    let wish = document.getElementById("wish");
+    wish.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function openReel() {
+    if (!validateNames()) {
+        return;
+    }
+
+    let modal = document.getElementById("reelModal");
+    let reel = document.getElementById("giftReel");
+    let music = document.getElementById("backgroundMusic");
+
+    if (music) {
+        music.pause();
+    }
+
+    if (!modal || !reel) {
+        return;
+    }
+
+    showMediaStatus("");
+    modal.classList.add("open");
+    reel.currentTime = 0;
+    reel.play().catch(function() {
+        showMediaStatus("Video play button dabakar phir se try karein.");
+    });
+}
+
+function closeReel(event) {
+    let modal = document.getElementById("reelModal");
+    let reel = document.getElementById("giftReel");
+
+    if (!modal || !reel) {
+        return;
+    }
+
+    let target = event && event.target;
+    let closeButtonClicked = target instanceof Element && target.closest(".reel-close");
+
+    if (!event || target === modal || closeButtonClicked) {
+        modal.classList.remove("open");
+        reel.pause();
+        showMediaStatus("");
+    }
+}
+
+let giftReel = document.getElementById("giftReel");
+
+if (giftReel) {
+    giftReel.addEventListener("error", function() {
+        showMediaStatus("Video load nahi hua. Website ko HTTPS/hosting par chalayein; direct file:// mode mein media phone par error de sakta hai.");
+    });
+}
+
+let backgroundMusic = document.getElementById("backgroundMusic");
+
+if (backgroundMusic) {
+    backgroundMusic.addEventListener("error", function() {
+        // Media is optional; keep the rest of the page usable if audio is unsupported.
+    });
+}
+
+function validateNames() {
+    let friendInput = document.getElementById("friend");
+    let senderInput = document.getElementById("sender");
+
+    if (!friendInput || !senderInput) {
+        return false;
+    }
+
+    if (!friendInput.value.trim()) {
+        alert("Please enter your Best Friend Name!");
+        friendInput.focus();
+        return false;
+    }
+
+    if (!senderInput.value.trim()) {
+        alert("Please enter Your Name!");
+        senderInput.focus();
+        return false;
+    }
+
+    return true;
+}
+
+document.getElementById("openGiftButton").addEventListener("click", function() {
+    if (validateNames()) {
+        openReel();
+    }
+});
+
+</script>
+
+</body>
+</html>
