@@ -241,8 +241,7 @@ footer {
 @media (max-width: 600px) {
     body::before,
     .tree,
-    .snowman,
-    .snow {
+    .snowman {
         display: none !important;
     }
 
@@ -290,6 +289,8 @@ footer {
     }
 
     .snow {
+        font-size: 12px !important;
+        opacity: .7;
         will-change: transform;
     }
 }
@@ -498,7 +499,7 @@ function selectCharacter(character, emoji, button) {
 // Snowfall animation
 let isMobile = window.matchMedia("(max-width: 600px)").matches ||
     window.matchMedia("(pointer: coarse)").matches;
-let snowCount = isMobile ? 0 : 45;
+let snowCount = isMobile ? 8 : 45;
 
 for (let i = 0; i < snowCount; i++) {
 
